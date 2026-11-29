@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transaction history | Olee SecureBank</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>My transaction history</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<p class="{{ category }}">{{ message }}</p>{% endfor %}
+    {% endwith %}
+    {% if transaction_rows %}
+      <table>
+        <thead><tr><th>Reference</th><th>Payment detail</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+        <tbody>{% for row in transaction_rows %}<tr><td>{{ row.transaction.reference }}</td><td>{{ row.description }}</td><td>{{ row.transaction.amount }}</td><td>{{ row.transaction.status }}</td><td>{{ row.transaction.created_at }}</td></tr>{% endfor %}</tbody>
+      </table>
+    {% else %}<p>No transactions are available.</p>{% endif %}
+    <p><a href="{{ url_for('customer.dashboard') }}">Return to dashboard</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity | Olee SecureBank</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>Transactions and security logs</h1>
+    <h2>Recent transactions</h2>
+    {% if transactions %}
+      <ul>
+        {% for transaction in transactions %}
+          <li>{{ transaction.reference }} — {{ transaction.amount }} — {{ transaction.status }} — {{ transaction.created_at }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No transactions are available.</p>
+    {% endif %}
+    <h2>Recent security logs</h2>
+    {% if security_logs %}
+      <ul>
+        {% for log in security_logs %}
+          <li>
+            {% if log.event_type.startswith('ids.') %}IDS alert{% else %}Audit event{% endif %}
+            — {{ log.event_type }}
+            — {{ log.severity }}
+            — {{ log.created_at }}
+            — {{ log.ip_address or 'n/a' }}
+            — {{ log.details or '' }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No security-log events are available.</p>
+    {% endif %}
+    <p><a href="{{ url_for('admin.dashboard') }}">Return to dashboard</a></p>
+  </main>
+</body>
+</html>

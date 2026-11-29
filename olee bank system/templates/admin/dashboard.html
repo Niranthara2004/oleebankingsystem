@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin dashboard | Olee SecureBank</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>Administrator dashboard</h1>
+    <p>Customers: {{ customer_count }}</p>
+    <p>Transactions: {{ transaction_count }}</p>
+    <p>Security-log events: {{ security_log_count }}</p>
+    <nav aria-label="Administrator navigation">
+      <a href="{{ url_for('admin.customers') }}">Customer management</a>
+      <a href="{{ url_for('admin.activity') }}">Transactions and security logs</a>
+      <a href="{{ url_for('main.home') }}">Home</a>
+    </nav>
+    <form method="post" action="{{ url_for('auth.logout') }}">
+      <button type="submit">Log out</button>
+    </form>
+  </main>
+</body>
+</html>

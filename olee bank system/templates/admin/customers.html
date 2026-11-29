@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer management | Olee SecureBank</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>Customer management</h1>
+    <p>This prototype view deliberately excludes password hashes and other credentials.</p>
+    <table>
+      <thead><tr><th>ID</th><th>Email</th><th>Account status</th></tr></thead>
+      <tbody>
+        {% for customer in customers %}
+          <tr><td>{{ customer.id }}</td><td>{{ customer.email }}</td><td>{{ 'Active' if customer.is_active else 'Inactive' }}</td></tr>
+        {% else %}
+          <tr><td colspan="3">No customers found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p><a href="{{ url_for('admin.dashboard') }}">Return to dashboard</a></p>
+  </main>
+</body>
+</html>

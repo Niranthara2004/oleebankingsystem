@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Olee SecureBank</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>Log in</h1>
+    <p>Enter your account credentials to continue.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="{{ category }}">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+    <form method="post" novalidate>
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" maxlength="255" autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" maxlength="1024" autocomplete="current-password" required>
+
+      <button type="submit">Log in</button>
+    </form>
+    <p>Need an account? <a href="{{ url_for('auth.register') }}">Register</a>.</p>
+    <p><a href="{{ url_for('main.home') }}">Return home</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+.env
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backups/*
+!backups/.gitkeep
+keys/*.pem
+certs/*.pem
+certs/*.key
+certs/*.crt

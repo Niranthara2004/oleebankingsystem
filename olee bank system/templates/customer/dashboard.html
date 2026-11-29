@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer dashboard | Olee SecureBank</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>Customer dashboard</h1>
+    <p>Welcome, {{ user.full_name }}.</p>
+    <nav aria-label="Customer navigation">
+      <a href="{{ url_for('customer.accounts') }}">My accounts</a>
+      <a href="{{ url_for('customer.transfers') }}">Transfer money</a>
+      <a href="{{ url_for('customer.bills') }}">Pay a bill</a>
+      <a href="{{ url_for('customer.transactions') }}">Transaction history</a>
+      <a href="{{ url_for('main.home') }}">Home</a>
+    </nav>
+    <form method="post" action="{{ url_for('auth.logout') }}">
+      <button type="submit">Log out</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pay a bill | Olee SecureBank</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>Pay a bill</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<p class="{{ category }}">{{ message }}</p>{% endfor %}
+    {% endwith %}
+    <form method="post" novalidate>
+      <input type="hidden" name="form_token" value="{{ form_token }}">
+      <label for="sender_account_number">From account</label>
+      <select id="sender_account_number" name="sender_account_number" required>
+        {% for account in accounts %}<option value="{{ account.account_number }}">{{ account.account_number }} — {{ account.balance }}</option>{% endfor %}
+      </select>
+      <label for="payee_account_number">Payee account number</label>
+      <input id="payee_account_number" name="payee_account_number" maxlength="20" required>
+      <label for="bill_reference">Bill/payee reference</label>
+      <input id="bill_reference" name="bill_reference" maxlength="86" required>
+      <label for="amount">Amount</label>
+      <input id="amount" name="amount" inputmode="decimal" required>
+      <button type="submit">Pay bill</button>
+    </form>
+    <p><a href="{{ url_for('customer.dashboard') }}">Return to dashboard</a></p>
+  </main>
+</body>
+</html>

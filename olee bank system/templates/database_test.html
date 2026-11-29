@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Database connection | Olee SecureBank</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>Database connection test</h1>
+    {% if connected %}
+      <p class="success">Connected to MariaDB successfully.</p>
+    {% else %}
+      <p class="error">The application could not connect to MariaDB. Check the local XAMPP service and .env configuration.</p>
+    {% endif %}
+    <p><a href="{{ url_for('main.home') }}">Return home</a></p>
+  </main>
+</body>
+</html>
